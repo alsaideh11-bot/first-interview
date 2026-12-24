@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>أول مقابلة</title>
+<meta name="description" content="تدريب مجاني على مقابلات العمل لطلاب وخريجي المحاسبة. اقعد أول مكان اللي بعمل المقابلة، وبعدها ارجع لكرسيك وجاوب.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffcf9c'/%3E%3Ccircle cx='16' cy='10' r='5' fill='%231d2b33'/%3E%3Cpath d='M8 27c0-8 3-11 8-11s8 3 8 11z' fill='%231d2b33'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-seat="candidate">
+<div id="flood" aria-hidden="true" hidden><i></i></div>
+<header id="bar" hidden>
+  <div class="bar-row">
+    <button type="button" id="back" class="quiet">رجوع</button>
+    <p id="progress-text"></p>
+    <button type="button" id="finish" class="quiet">بكفي لهون</button>
+  </div>
+  <div id="progress" role="progressbar" aria-label="التقدم" aria-valuemin="0" aria-valuemax="100"><span></span></div>
+</header>
+<div class="stage">
+  <svg id="scene" viewBox="0 0 360 200" role="img" aria-label="طاولة وكرسيين"></svg>
+  <button type="button" id="sound" hidden>
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+      <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z" fill="currentColor"/>
+      <path class="on" d="M15 9a4.2 4.2 0 0 1 0 6M17.5 6.5a7.8 7.8 0 0 1 0 11"/>
+      <path class="off" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/>
+    </svg>
+  </button>
+</div>
+<main id="screen"></main>
+<noscript>الموقع بحتاج JavaScript عشان يشتغل.</noscript>
+
+<script src="config.js"></script>
+<script src="questions.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

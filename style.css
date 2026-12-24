@@ -1,0 +1,179 @@
+/* الخط جوا المشروع، فما في أي طلب لسيرفر خارجي */
+@font-face {
+  font-family: "Alexandria"; font-weight: 100 900; font-display: swap;
+  src: url("fonts/alexandria-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Alexandria"; font-weight: 100 900; font-display: swap;
+  src: url("fonts/alexandria-arabic.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
+}
+
+/* ---------- الألوان: لون لكل جهة من الطاولة ---------- */
+:root {
+  color-scheme: light dark;
+  --side-a: #a9d9d2;        /* جهة اللي بعمل المقابلة */
+  --side-b: #ffcf9c;        /* جهة المرشح */
+  --ink: #1d2b33;
+  --on-accent: #ffffff;
+  --c-glow: #fff6df; --glow-alpha: .5;
+  --c-shade: #d8412f; --c-bulb: #fff6dc; --c-metal: #41525a;
+  --c-seatA: #17706c; --c-seatB: #a8501c;
+  --c-wood: #7d4a2b; --c-woodDark: #5f361d;
+  --c-paper: #fffdf8; --c-glass: #ffffff; --c-water: #7fc3cf;
+  --c-you: #1d2b33; --c-you-text: #ffffff;
+}
+body[data-seat="interviewer"] { --field: var(--side-a); --accent: #0c5a57; --soft: #35504f; --paper: #f4fbf9; --line: #5f8e89; --c-rug: #8cc7bf; --c-other: #6f8f8d; }
+body[data-seat="candidate"]   { --field: var(--side-b); --accent: #8a3a10; --soft: #66452c; --paper: #fffaf3; --line: #b07c4c; --c-rug: #f2b678; --c-other: #9c7d63; }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --side-a: #0d3335; --side-b: #3a2212;
+    --ink: #fbf0e2; --on-accent: #1b1410;
+    --c-glow: #ffd58a; --glow-alpha: .16;
+    --c-shade: #e35a41; --c-bulb: #ffe9b0; --c-metal: #8ea1a6;
+    --c-seatA: #3fa39c; --c-seatB: #d07a3c;
+    --c-wood: #a5683f; --c-woodDark: #7d4a2b;
+    --c-paper: #f5ead9; --c-glass: #dbe9ea; --c-water: #6fb4c0;
+    --c-you: #fff3df; --c-you-text: #1d2b33;
+  }
+  body[data-seat="interviewer"] { --accent: #8fdcd2; --soft: #b4d2ce; --paper: #17474a; --line: #5d9793; --c-rug: #15474a; --c-other: #55807f; }
+  body[data-seat="candidate"]   { --accent: #ffbd80; --soft: #dfc3a8; --paper: #50321c; --line: #a87a51; --c-rug: #52321b; --c-other: #8f6d52; }
+}
+
+/* ---------- الأساس ---------- */
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; min-height: 100vh;
+  background: var(--field); color: var(--ink);
+  font: 400 17px/1.75 "Alexandria", "Segoe UI", Tahoma, sans-serif;
+  overflow-wrap: break-word;
+}
+#flood { position: fixed; inset: 0; z-index: -1; }
+#flood i { position: absolute; inset: 0; background: var(--field); }
+
+main, .bar-row { max-width: 640px; margin-inline: auto; padding-inline: 16px; }
+main { padding-block: 8px 56px; }
+
+h1 { font-size: 25px; font-weight: 700; line-height: 1.45; margin: 0 0 14px; text-wrap: balance; }
+[data-screen="start"] h1 { font-size: clamp(38px, 11vw, 52px); font-weight: 800; line-height: 1.25; margin-bottom: 10px; }
+h2 { font-size: 20px; font-weight: 700; margin: 0 0 8px; }
+p { margin: 0 0 16px; }
+section { margin-block: 32px; }
+h1:focus, .verdict:focus { outline: none; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+/* ---------- المشهد ---------- */
+.stage { position: relative; max-width: 640px; margin-inline: auto; }
+#sound {
+  position: absolute; top: 6px; left: 8px; z-index: 1; width: 44px; height: 44px; min-height: 44px; padding: 0;
+  display: grid; place-items: center; background: none; border: 0; border-radius: 50%; color: var(--accent);
+}
+#sound .on, #sound .off { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+#sound:not(.muted) .off, #sound.muted .on { display: none; }
+#scene { display: block; width: 100%; max-width: 560px; margin-inline: auto; overflow: hidden; }
+body:not([data-screen="start"]) #scene { width: 290px; }
+.c-rug { fill: var(--c-rug); } .c-glow { fill: var(--c-glow); opacity: var(--glow-alpha); }
+.c-shade { fill: var(--c-shade); } .c-bulb { fill: var(--c-bulb); } .c-metal { fill: var(--c-metal); }
+.c-seatA { fill: var(--c-seatA); } .c-seatB { fill: var(--c-seatB); }
+.c-wood { fill: var(--c-wood); } .c-woodDark { fill: var(--c-woodDark); }
+.c-paper { fill: var(--c-paper); } .c-glass { fill: var(--c-glass); opacity: .75; } .c-water { fill: var(--c-water); }
+.c-other { fill: var(--c-other); } .c-you { fill: var(--c-you); }
+.you-tag text { fill: var(--c-you-text); font: 700 18px "Alexandria", Tahoma, sans-serif; }
+
+#scene.moving { transform-origin: 50% 0; animation: lean var(--flip) ease-in-out; }
+@keyframes lean { 0% { transform: scale(var(--from)); } 25%, 55% { transform: scale(1.24); } 80% { transform: none; } }
+.enter > * { animation: show .25s ease-out both; }
+.enter-late > * { animation: rise .45s ease-out calc(var(--flip) * .55) both; }
+@keyframes show { from { opacity: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+
+/* ---------- الأزرار ---------- */
+button, a.secondary { font: inherit; color: inherit; cursor: pointer; min-height: 50px; border-radius: 14px; }
+.primary, .secondary { padding: 10px 20px; font-weight: 600; line-height: 1.5; border: 2px solid var(--accent); }
+.primary { background: var(--accent); color: var(--on-accent); }
+.secondary { background: transparent; color: var(--accent); text-align: center; text-decoration: none; }
+.secondary:disabled { color: var(--soft); border-color: var(--line); cursor: default; opacity: .7; }
+.quiet { background: none; border: 0; padding: 8px 4px; text-decoration: underline; text-underline-offset: 6px; white-space: nowrap; }
+.actions { display: grid; gap: 12px; margin-top: 28px; }
+
+/* ---------- شريط التقدم ---------- */
+.bar-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+#progress-text { margin: 0; line-height: 1.4; text-align: center; }
+#progress { height: 5px; background: var(--c-rug); }
+#progress span { display: block; height: 100%; background: var(--accent); transition: width .4s; }
+
+/* ---------- الخيارات ---------- */
+fieldset { border: 0; margin: 26px 0 0; padding: 0; }
+legend { font-weight: 700; font-size: 18px; padding: 0; margin-bottom: 10px; }
+.scale-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.tracks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.tracks legend { grid-column: 1 / -1; }
+.scale label, .tracks label { position: relative; display: grid; }
+.scale input, .tracks input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.scale label span, .tracks label span {
+  display: grid; place-items: center; min-height: 54px; padding: 4px;
+  background: var(--paper); border-radius: 14px; font-weight: 600; line-height: 1.4; text-align: center;
+}
+.scale label span { font-size: 20px; }
+.scale input:checked + span, .tracks input:checked + span { box-shadow: inset 0 0 0 3px var(--accent); color: var(--accent); font-weight: 800; }
+.scale input:focus-visible + span, .tracks input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 3px; }
+.scale-ends { display: flex; justify-content: space-between; gap: 12px; margin-top: 6px; color: var(--soft); }
+.hint { margin: 12px 0 0; font-weight: 600; }
+.hint:empty { display: none; }
+
+/* ---------- اقلب الطاولة ---------- */
+.seat { font-weight: 600; color: var(--accent); margin-bottom: 6px; }
+.verdict { font-weight: 700; font-size: 19px; }
+.answers { display: grid; gap: 12px; }
+.answer { display: block; width: 100%; padding: 16px; background: var(--paper); border: 0; border-radius: 16px; text-align: start; }
+button.answer b, button.answer span { display: block; }
+button.answer b { color: var(--accent); }
+@media (hover: hover) { button.answer:hover { box-shadow: inset 0 0 0 2px var(--accent); } }
+.answer.best { box-shadow: inset 0 0 0 3px var(--accent); }
+.answer p { margin-bottom: 10px; }
+.answer p:last-child { margin: 0; }
+.tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.tag { line-height: 1.4; padding: 2px 12px; border: 1px solid var(--line); border-radius: 99px; }
+.tag.strong { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.comment { border-top: 1px solid var(--line); padding-top: 10px; font-weight: 600; }
+
+/* ---------- دورك ---------- */
+.steps { margin-block: 18px; }
+.steps p { margin: 0; }
+ol { margin: 0 0 12px; padding: 0; list-style: none; counter-reset: step; }
+ol li { counter-increment: step; display: flex; gap: 12px; align-items: baseline; padding: 4px 0; }
+ol li::before {
+  content: counter(step); flex: none; width: 32px; height: 32px; border-radius: 50%;
+  display: grid; place-items: center; line-height: 1; background: var(--accent); color: var(--on-accent); font-weight: 700;
+}
+ol li > span { flex: 1; }
+.timer { text-align: center; }
+.ring {
+  --left: 1;
+  width: 148px; height: 148px; margin: 4px auto 14px; border-radius: 50%;
+  display: grid; align-content: center;
+  background:
+    radial-gradient(closest-side, var(--paper) 88%, transparent 89%),
+    conic-gradient(var(--accent) calc(var(--left) * 360deg), var(--c-rug) 0);
+}
+.clock { font-size: 54px; font-weight: 700; line-height: 1.1; margin: 0; font-variant-numeric: tabular-nums; }
+.unit { margin: 0; color: var(--soft); }
+.clock-note:empty { display: none; }
+.timer-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.timer-buttons button { padding-inline: 8px; }
+
+/* ---------- النهاية ---------- */
+.message { margin: 24px 0 0; font-size: 20px; font-weight: 700; }
+.hard { display: grid; gap: 10px; }
+.card { display: block; width: 100%; max-width: 420px; height: auto; margin-inline: auto; border-radius: 18px; background: var(--paper); box-shadow: 0 8px 28px rgb(50 25 5 / .28); }
+.card-actions { display: grid; gap: 12px; margin-top: 16px; }
+
+@media (min-width: 560px) {
+  .card-actions { grid-template-columns: 1fr 1fr; }
+  body:not([data-screen="start"]) #scene { width: 340px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
